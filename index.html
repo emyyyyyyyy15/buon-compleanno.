@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per Lore 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#0a1018;
+  color:#eeeae2;
+  font-family:Inter,sans-serif;
+  font-weight:300;
+  line-height:1.8;
+}
+section{
+  min-height:100vh;
+  min-height:100svh;
+  padding:75px 27px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.wrap{max-width:620px;width:100%}
+.serif{font-family:"Cormorant Garamond",serif}
+.center{text-align:center}
+
+.fade{
+  opacity:0;
+  transform:translateY(25px);
+  transition:1.2s ease;
+}
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+#intro{
+  text-align:center;
+  background:radial-gradient(circle,#1b2a3a,#080d14 65%);
+}
+.name{
+  font-family:"Cormorant Garamond",serif;
+  font-size:25px;
+  letter-spacing:5px;
+  margin-bottom:45px;
+}
+.intro-title{
+  font-family:"Cormorant Garamond",serif;
+  font-size:70px;
+  line-height:.9;
+  font-weight:400;
+}
+.intro-sub{
+  color:#a9aaa6;
+  font-size:13px;
+  margin-top:35px;
+}
+.enter{
+  display:inline-block;
+  margin-top:50px;
+  color:#eeeae2;
+  text-decoration:none;
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+.light{
+  background:#eeeae2;
+  color:#292923;
+}
+.small{
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#99978e;
+  margin-bottom:25px;
+}
+h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:52px;
+  font-weight:400;
+  line-height:1;
+  margin-bottom:45px;
+}
+p{
+  font-size:15px;
+  margin-bottom:27px;
+}
+.highlight{
+  font-family:"Cormorant Garamond",serif;
+  font-size:30px;
+  line-height:1.25;
+  margin:55px 0;
+}
+
+#quiet{
+  text-align:center;
+  background:radial-gradient(circle,#1a2939,#080d14 65%);
+}
+.quote{
+  font-family:"Cormorant Garamond",serif;
+  font-size:31px;
+  line-height:1.25;
+}
+.author{
+  color:#9fa5aa;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:20px;
+}
+.quiet{
+  color:#c8b998;
+  font-family:"Cormorant Garamond",serif;
+  font-size:40px;
+  line-height:1.1;
+  margin-top:75px;
+}
+
+#little{background:#eeeae2;color:#292923}
+.thing{
+  padding:40px 0;
+  border-top:1px solid rgba(30,30,25,.16);
+}
+.thing:last-child{border-bottom:1px solid rgba(30,30,25,.16)}
+.num{
+  font-size:10px;
+  letter-spacing:3px;
+  color:#99978e;
+  margin-bottom:15px;
+}
+.thing p{
+  font-family:"Cormorant Garamond",serif;
+  font-size:27px;
+  line-height:1.3;
+}
+
+#memories{background:#111a25}
+.memory{
+  padding:38px 0 45px 25px;
+  border-left:1px solid #c8b998;
+}
+.label{
+  color:#c8b998;
+  font-size:10px;
+  letter-spacing:3px;
+}
+.memory h3{
+  font-family:"Cormorant Garamond",serif;
+  font-size:36px;
+  font-weight:400;
+  margin:10px 0 15px;
+}
+.memory p{color:#c8c8c1;font-size:14px}
+
+#phrase{
+  text-align:center;
+  background:#090e15;
+}
+.bigphrase{
+  font-family:"Cormorant Garamond",serif;
+  font-size:43px;
+  line-height:1.15;
+}
+.note{
+  color:#999fa4;
+  font-size:11px;
+  margin-top:35px;
+}
+
+#presence{background:#eeeae2;color:#292923}
+.presence-title{
+  font-family:"Cormorant Garamond",serif;
+  font-size:52px;
+  line-height:.98;
+  margin-bottom:45px;
+}
+
+#simple{
+  text-align:center;
+  background:radial-gradient(circle,#1b2a3a,#080d14 65%);
+}
+.simple-title{
+  font-family:"Cormorant Garamond",serif;
+  font-size:55px;
+  line-height:1;
+  margin-bottom:45px;
+}
+.simple-text{
+  font-family:"Cormorant Garamond",serif;
+  font-size:26px;
+  line-height:1.4;
+  color:#c8c8c1;
+}
+.simple-final{
+  margin-top:55px;
+  color:#c8b998;
+  font-family:"Cormorant Garamond",serif;
+  font-size:29px;
+}
+
+#final{
+  text-align:center;
+  background:radial-gradient(circle,#121e2c,#070b11 65%);
+}
+.final-text{
+  font-family:"Cormorant Garamond",serif;
+  font-size:29px;
+  line-height:1.4;
+}
+.love{
+  font-family:"Cormorant Garamond",serif;
+  font-size:29px;
+  line-height:1.4;
+  margin-top:55px;
+}
+.song{
+  font-family:"Cormorant Garamond",serif;
+  font-size:27px;
+  line-height:1.5;
+  margin-top:80px;
+}
+.song-title{
+  font-family:Inter,sans-serif;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#9fa5aa;
+  margin-top:25px;
+}
+.birthday{
+  font-family:"Cormorant Garamond",serif;
+  font-size:26px;
+  margin-top:70px;
+  color:#c8b998;
+}
+</style>
+</head>
+
+<body>
+
+<section id="intro">
+<div class="fade center">
+<div class="name">per Lore</div>
+<div class="intro-title">buon<br>compleanno.</div>
+<div class="intro-sub">
+So che non ti piace il tuo compleanno<br>
+e non sono qui per farti cambiare idea.
+</div>
+<a class="enter" href="#letter">entra →</a>
+</div>
+</section>
+
+<section id="letter" class="light">
+<div class="wrap fade">
+<div class="small">per te</div>
+<h2>Lore,</h2>
+
+<p>
+So che questa sarà l’ennesima cosa infantile che farò,
+però mi conosci e non potevo non lasciarti nulla per il tuo compleanno.
+</p>
+
+<p>
+Non ti piacciono i regali materiali,
+quindi ho creato questo piccolo spazio per farti sapere quanto bene ti voglio.
+</p>
+
+<p>
+Tu mi hai chiesto perché ti voglio così bene,
+e non c’è una risposta specifica.
+</p>
+
+<p class="highlight">
+Io ti voglio così bene perché tu,
+senza rendertene conto,
+riesci a portare serenità dentro di me.
+</p>
+
+<p>
+Quando parlo con te mi sento serena, tranquilla.
+</p>
+
+<p>
+Io ho tatuato una frase di Tedua che dice
+“non credo ci sia quiete alla tempesta che mi assale”,
+e un po’ mi sto ricredendo.
+</p>
+
+<p class="highlight">Perché tu per me sei quiete assoluta.</p>
+
+<p>
+Io non so che valore abbia per te,
+non so se per te sono una semplice ragazza con cui hai chiacchierato
+o se magari provi quel bene in più.
+</p>
+
+<p>
+Ma a me non interessa quello.
+Non mi interessa essere voluta bene.
+</p>
+
+<p class="highlight">
+A me interessa che tu sappia che in questo mondo
+che tu pensi sia troppo buio,
+c’è un piccolo frammento di luce:
+l’enorme bene e amore che io provo nei tuoi confronti.
+</p>
+
+<p>
+Io ti voglio così bene perché tu riesci a portare quiete nella mia vita
+senza nemmeno saperlo, con la tua voce, il tuo modo di pensare,
+il tuo voler risultare così stronzo ma in realtà sei così piccino,
+la tua risata.
+</p>
+
+<p>Tutte piccole cose che a me rendono così felice.</p>
+
+<p>
+So che ho sbagliato una valanga di volte con te,
+però tu hai sempre messo da parte il tutto e hai sempre fatto pace con me.
+</p>
+
+<p class="highlight">
+Il mio cuore non riesce a non provare amore per te,
+perché tu per me rimarrai sempre il mio bambino,
+anche se non lo sei realmente più.
+</p>
+</div>
+</section>
+
+<section id="quiet">
+<div class="fade center">
+<div class="quote">
+“non credo ci sia quiete<br>
+alla tempesta che mi assale”
+</div>
+<div class="author">TEDUA</div>
+<div class="quiet">
+e invece,<br>
+tu per me sei<br>
+quiete assoluta.
+</div>
+</div>
+</section>
+
+<section id="little" class="light">
+<div class="wrap">
+<div class="fade center">
+<div class="small">le piccole cose</div>
+<h2>quelle cose<br>che mi fanno sorridere.</h2>
+</div>
+
+<div class="thing fade">
+<div class="num">01</div>
+<p>
+Mi fai ridere quando sei in mood romantico
+e qualsiasi cosa ti chieda ti esce una voce da bambino.
+</p>
+</div>
+
+<div class="thing fade">
+<div class="num">02</div>
+<p>
+Mi fai ridere quando stai per addormentarti,
+ti chiedo “hai sonno?”
+e tu provi con tutte le tue forze a dirmi di no.
+</p>
+</div>
+
+<div class="thing fade">
+<div class="num">03</div>
+<p>
+Mi fai ridere quando mi parli dell’Inter,
+perché mi sembri un bambino che parla
+della sua macchinina preferita.
+</p>
+</div>
+</div>
+</section>
+
+<section id="memories">
+<div class="wrap">
+<div class="fade center">
+<div class="small">alcuni ricordi</div>
+<h2>quelli che sono rimasti.</h2>
+</div>
+
+<div class="memory fade">
+<div class="label">01 · il primo bacio</div>
+<h3>quel giorno</h3>
+<p>
+Stavo sudando e avevo un’ansia tremenda,
+essendo che non ne avevo mai dato uno.
+Mi faceva malissimo la pancia,
+però poi mi ero tranquillizzata un attimo.
+</p>
+</div>
+
+<div class="memory fade">
+<div class="label">02 · quella volta</div>
+<h3>quando hai pianto</h3>
+<p>
+Una volta volevo chiudere con te e tu ti sei messo a piangere.
+E lì avevo capito che tu eri la persona giusta per me,
+essendo che non piangi mai.
+</p>
+</div>
+
+<div class="memory fade">
+<div class="label">03 · ti amo</div>
+<h3>la prima volta</h3>
+<p>
+La prima volta che ti ho risposto anch’io al “ti amo”.
+Lì mi era esploso il cuore di gioia.
+</p>
+</div>
+</div>
+</section>
+
+<section id="phrase">
+<div class="fade center">
+<div class="small">una frase che non ho dimenticato</div>
+<div class="bigphrase">
+“In ogni cosa bella<br>
+ci vedrò te.”
+</div>
+<div class="note">e io questa frase non me la sono mai dimenticata.</div>
+</div>
+</section>
+
+<section id="presence" class="light">
+<div class="wrap fade">
+<div class="small">una cosa che vorrei sapessi</div>
+<div class="presence-title">tu non sarai<br>mai da solo.</div>
+
+<p>
+Io per te ci sarò sempre, in qualsiasi forma, in qualsiasi momento.
+</p>
+
+<p>
+Anche se lontano io sono qua in qualunque momento.
+</p>
+
+<p>
+Se tu mai dovessi aver bisogno di parlare,
+di sfogarti, di passare un momento di noia,
+di voler ridere o di voler piangere,
+tu con me potrai farlo apertamente.
+</p>
+
+<p>
+Io e te possiamo parlare delle cose più stupide
+e un secondo dopo di cose delicate e importanti.
+</p>
+
+<p>
+Tu con me puoi parlare di dolore,
+di cosa ti fa paura e di tutto quello che hai passato
+che condiziona il tuo presente.
+</p>
+
+<p>
+Puoi parlarmi dei fallimenti e dei successi che stai vivendo ora,
+puoi parlarmi di che cosa vuoi essere in futuro.
+</p>
+
+<p>
+Puoi parlarmi della qualunque cosa perché io ti ascolterò sempre
+con cura e attenzione, e cercherò sempre di darti il consiglio giusto,
+non perché fa comodo a me ma per il tuo bene.
+</p>
+
+<p class="highlight">
+E voglio che tu sappia che provare dolore non è una sconfitta.
+A volte è un traguardo.
+E non devi vivere preoccupandoti troppo del giudizio degli altri.
+</p>
+</div>
+</section>
+
+<section id="value" class="light">
+<div class="wrap fade">
+<div class="small">quello che vedo io</div>
+<div class="presence-title">
+spero che tu riesca<br>
+ad accorgerti<br>
+del tuo valore.
+</div>
+
+<p>
+Io so che sono strana come ragazza,
+so che non sono il massimo,
+però spero che tu in me veda davvero
+una persona che ci sarà sempre per te.
+</p>
+
+<p>
+Spero che tu riuscirai ad accorgerti dell’immenso valore che hai,
+perché a me hai riempito il cuore di gioia.
+</p>
+
+<p>
+Anche quando mi chiedi semplicemente come sto,
+a me rendi la persona più felice del mondo.
+</p>
+
+<p>
+E questo non è una cosa da niente.
+</p>
+
+<p>
+Perché nemmeno io, che pensi che abbia una vita perfetta,
+sono mai riuscita a entrare così profondamente nell’anima di qualcuno.
+</p>
+
+<p>
+Sono certa che lascio il segno,
+ma non ho mai cambiato letteralmente l’umore di qualcuno,
+nel senso che se ci sono o no non cambia nulla.
+</p>
+
+<p class="highlight">
+Mentre tu sei riuscito a farlo.
+Quindi probabilmente,
+fra i due,
+quello più speciale sei tu.
+</p>
+</div>
+</section>
+
+<section id="simple">
+<div class="fade center">
+<div class="simple-title">mi manca<br>la semplicità.</div>
+
+<div class="simple-text">
+Sapere cosa fai tutti i giorni.<br>
+Sapere come stai.<br>
+Sapere i tuoi pensieri.
+</div>
+
+<div class="simple-text" style="margin-top:35px">
+Mi manca parlare di niente<br>
+e parlare di tutto.
+</div>
+
+<div class="simple-final">
+Anche una semplice giornata<br>
+assieme a casa.<br>
+Io e te.
+</div>
+</div>
+</section>
+
+<section id="final">
+<div class="wrap fade center">
+
+<div class="final-text">
+Vorrei che tu potessi vederti
+anche solo per un momento con i miei occhi,
+così da poter osservare il valore che hai.
+</div>
+
+<div class="love">
+Ti voglio un bene immenso.<br>
+Ti amo ancora.<br>
+E non smetterò mai di farlo.
+</div>
+
+<div class="song">
+magari non sarà<br>
+magari è già finita<br><br>
+però ti voglio bene<br>
+ed è stata<br>
+<strong>tutta vita.</strong>
+
+<div class="song-title">
+BALORDA NOSTALGIA — OLLY<br>
+la nostra canzone.
+</div>
+</div>
+
+<div class="birthday">buon compleanno, Lore.</div>
+
+</div>
+</section>
+
+<script>
+const items=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting)e.target.classList.add('show');
+ });
+},{threshold:.12});
+items.forEach(i=>observer.observe(i));
+</script>
+
+</body>
+</html>
